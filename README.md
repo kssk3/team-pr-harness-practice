@@ -2,6 +2,8 @@
 
 Use a single issue to carry a feature owner's decisions through implementation and review. This starter includes a small Python exercise and a portable GitHub issue form and PR template. The only service used is GitHub. The exercise uses the Python standard library.
 
+[Open the interactive A/B/C test comparison for PR #3](https://kssk3.github.io/team-pr-harness-practice/) to see which tests caught the duplicate-removal bug, why the merge was blocked, and how all nine tests passed on `main` after the fix.
+
 ## 1. Set up a practice repository once
 
 1. Extract the ZIP. Copy the **contents** of its top-level folder, including the hidden `.github/` directory, to the root of a new GitHub repository. Publish that starting point to the default branch. For the walkthrough use `main`, enable Issues and GitHub Actions, and use Python 3.12 locally if available.
