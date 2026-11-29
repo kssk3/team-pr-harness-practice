@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>검색 테스트 비교 실험실</title>
+<style>
+:root{color-scheme:light dark;--font-size-base:16px;--background:light-dark(#fcfcf9,#15191d);--foreground:light-dark(#18222b,#e7edf0);--card:light-dark(#fff,#1e252b);--card-foreground:var(--foreground);--muted:light-dark(#edf1ef,#263138);--muted-foreground:light-dark(#46565e,#bfcbcf);--border:light-dark(#cbd5d1,#455157);--primary:light-dark(#183f39,#c7e9dc);--primary-foreground:var(--background);--green:light-dark(#146747,#92d9af);--red:light-dark(#a43629,#ffa598);--viz-series-1:var(--primary);--viz-series-2:var(--green);--viz-series-3:var(--red)}
+*{box-sizing:border-box}body{max-width:1050px;margin:auto;padding:clamp(14px,4vw,52px);background:var(--background);color:var(--foreground);font:400 1rem/1.55 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-wrap:break-word}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}.btn,.form-select{padding:.4em .8em;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--foreground)}button[aria-pressed=true],.btn-primary{background:var(--primary);color:var(--primary-foreground)}h1,h2,h3,p{margin:0}button:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+</style></head><body>
+<section id="search-test-lab" lang="ko" aria-label="검색 화면 테스트 실험">
+<style>
+#search-test-lab{color-scheme:light dark;--bg:#faf9f5;--card:#fffefa;--ink:#192e3a;--muted:#4a5e68;--line:#c8d2d1;--blue:#1a5687;--cool:#e9f2f8;--green:#1c604d;--greenbg:#e4f4e9;--red:#953a24;--redbg:#ffebe0;box-sizing:border-box;container-type:inline-size;margin:0 auto;padding:clamp(12px,3vw,30px);max-width:980px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);font:normal 16px/1.52 "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
+@media(prefers-color-scheme:dark){#search-test-lab{--bg:#172229;--card:#1e2c34;--ink:#ecf3f2;--muted:#b5c6c9;--line:#496069;--blue:#a1cfef;--cool:#243c4c;--green:#a9e5c8;--greenbg:#234039;--red:#ffc0a5;--redbg:#4a302d}}
+#search-test-lab *{box-sizing:border-box}
+#search-test-lab h2,#search-test-lab h3,#search-test-lab h4,#search-test-lab p{margin:0;color:inherit;font-family:inherit}
+#search-test-lab h2{font-size:clamp(24px,4.8cqw,40px);letter-spacing:-.055em;line-height:1.18}
+#search-test-lab header>p{color:var(--muted);margin-top:9px}
+#search-test-lab .lab-choice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-block:1px solid var(--line);padding:11px 0;margin:18px 0 14px}
+#search-test-lab .lab-choice label,#search-test-lab h4{font-size:15px;font-weight:700}
+#search-test-lab select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px 8px;max-width:100%;cursor:pointer;min-height:40px}
+#search-test-lab :is(select,summary,a,button):focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#search-test-lab h3{font-size:clamp(20px,3.2cqw,27px);letter-spacing:-.035em;line-height:1.35}
+#search-test-lab .lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+#search-test-lab .lab-panel{padding:clamp(10px,2cqw,18px);border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}
+#search-test-lab .lab-row{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:6px;margin-top:8px}
+#search-test-lab .lab-label{color:var(--muted);font-size:13px;font-weight:650}
+#search-test-lab .lab-tokens{display:flex;flex-wrap:wrap;gap:4px}
+#search-test-lab .lab-token{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:5px;padding:3px 6px;font:600 14px/1.45 ui-monospace,monospace;color:var(--ink);background:var(--bg)}
+#search-test-lab .lab-token small{font:500 11px/1 system-ui;color:var(--muted)}
+#search-test-lab .lab-off{color:var(--red);background:var(--redbg);border-color:var(--red)}
+#search-test-lab .lab-gap{border-style:dashed}
+#search-test-lab .lab-result{display:inline-block;margin-top:12px;padding:3px 8px;border-radius:5px;font-size:14px;font-weight:700}
+#search-test-lab .lab-pass{color:var(--green);background:var(--greenbg)}
+#search-test-lab .lab-fail{color:var(--red);background:var(--redbg)}
+#search-test-lab .lab-note{padding:10px 13px;background:var(--cool);color:var(--ink);border-inline-start:3px solid var(--blue);border-radius:3px;font-size:15px}
+#search-test-lab .lab-witness{margin-bottom:12px}
+#search-test-lab .lab-field{font-size:15px;padding-top:6px}
+#search-test-lab .lab-field em{color:var(--red);font-style:normal;font-weight:700}
+#search-test-lab details{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}
+#search-test-lab summary{cursor:pointer;min-height:40px;align-content:center;color:var(--blue);font-weight:700}
+#search-test-lab table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+#search-test-lab :is(th,td){border:0;border-bottom:1px solid var(--line);text-align:left;padding:5px 7px;color:inherit;background:transparent;white-space:normal}
+#search-test-lab footer{margin-top:8px;color:var(--muted);font-size:13px}
+@container(max-width:680px){#search-test-lab .lab-grid{grid-template-columns:1fr}#search-test-lab .lab-panel{padding:10px 12px}}
+#search-test-lab .flow-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+#search-test-lab .flow-head h3,#search-test-lab .local-head h3{font-size:clamp(18px,3cqw,24px)}
+#search-test-lab .flow-source{color:var(--blue);font-size:14px;font-weight:650;text-underline-offset:3px}
+#search-test-lab .flow-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0;margin:0;list-style:none}
+#search-test-lab .flow-step{display:flex;flex-direction:column;align-items:flex-start;padding:10px 0 4px;border-top:3px solid var(--green);min-width:0}
+#search-test-lab .flow-step:first-child{border-color:var(--red)}
+#search-test-lab .flow-step:last-child{border-color:var(--blue)}
+#search-test-lab .flow-meta{display:flex;align-items:center;gap:8px;color:var(--muted);font:600 12px/1.5 ui-monospace,monospace}
+#search-test-lab .flow-step h4{font-size:18px;letter-spacing:-.025em;margin:5px 0}
+#search-test-lab .flow-step p{font-size:14px;line-height:1.45}
+#search-test-lab .flow-step code{color:inherit;font:600 .95em/1.4 ui-monospace,monospace}
+#search-test-lab .flow-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding-top:8px;margin-top:auto}
+#search-test-lab .flow-links button{font-family:inherit;font-size:13px;line-height:1.4;font-weight:650;border:1px solid var(--line);color:var(--ink);background:var(--card);border-radius:5px;padding:5px 8px;cursor:pointer}
+#search-test-lab .local-head{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+#search-test-lab .local-head p{font-size:14px;color:var(--muted)}
+#search-test-lab .lab-choice{margin:8px 0 12px;padding:4px 0;border:0}
+@container(max-width:610px){
+  #search-test-lab .flow-steps{grid-template-columns:1fr;gap:9px}
+  #search-test-lab .flow-step{border-top:0;border-inline-start:3px solid var(--green);padding:0 0 1px 10px}
+  #search-test-lab .flow-meta{line-height:1.2}
+  #search-test-lab .flow-step h4{margin:3px 0}
+  #search-test-lab .flow-links{padding-top:4px}
+}
+</style>
+<header><h2>두 번째 pen이 사라지자 병합이 막혔다</h2></header>
+<section aria-labelledby="lab-pr-flow">
+<div class="flow-head"><h3 id="lab-pr-flow">GitHub에서 실행한 테스트 9개</h3><a class="flow-source" target="_blank" rel="noopener" href="https://github.com/kssk3/team-pr-harness-practice/pull/3">PR #3 기록 ↗</a></div>
+<ol class="flow-steps" role="list">
+<li class="flow-step"><div class="flow-meta">PR · RED <code>90f4917</code></div><h4>8/9 통과 · 병합 차단</h4><p><code>pen, pen, paper</code>가 <code>pen, paper</code>로 줄어 C의 새 중복 검사만 실패했습니다. 필수 검사 <b>FAILURE</b>, 병합 상태 <b>BLOCKED</b>.</p><div class="flow-links"><button type="button" data-case="M5" aria-controls="lab-local-panel">M5 입력 비교 ↓</button><a class="flow-source" target="_blank" rel="noopener" href="https://github.com/kssk3/team-pr-harness-practice/actions/runs/46275868812/job/141386900315">실패 로그 ↗</a></div></li>
+<li class="flow-step"><div class="flow-meta">PR · GREEN <code>a47a869</code></div><h4>9/9 통과 · 병합 가능</h4><p>화면에 두 번째 <code>pen</code>도 표시하도록 고치자 같은 9개가 모두 통과했습니다. 필수 검사 <b>SUCCESS</b>, 병합 상태 <b>CLEAN</b>.</p><div class="flow-links"><button type="button" data-case="control" aria-controls="lab-local-panel">정상 입력 비교 ↓</button><a class="flow-source" target="_blank" rel="noopener" href="https://github.com/kssk3/team-pr-harness-practice/actions/runs/46275938039/job/141387093727">수정 후 로그 ↗</a></div></li>
+<li class="flow-step"><div class="flow-meta">main · MERGED <code>f16b08a</code></div><h4>병합 후에도 9/9 통과</h4><p>PR #3이 병합된 뒤 <code>main</code>의 push로 CI가 새로 실행됐습니다. 중복 검사를 포함한 9개가 모두 통과해 <b>SUCCESS</b>로 끝났습니다.</p><div class="flow-links"><a class="flow-source" target="_blank" rel="noopener" href="https://github.com/kssk3/team-pr-harness-practice/actions/runs/46277505838/job/141391973287">main 실행 로그 ↗</a></div></li>
+</ol></section>
+<div class="local-head"><h3>로컬 실험에서 찾은 결함 · A 2/5, B 4/5, C 5/5</h3><p>같은 결함 5개를 하나씩 넣었습니다. A는 기존 검사 7개, B는 입력 순서 검사를 더한 8개, C는 중복 검사까지 더한 9개입니다.</p></div>
+<div class="lab-choice"><label for="lab-fault-select">비교할 코드</label><select id="lab-fault-select">
+<option value="M5" selected>M5 · 중복 항목 삭제</option><option value="M3">M3 · 알파벳순으로 정렬</option><option value="M4">M4 · 두 항목까지만 표시</option><option value="M1">M1 · 서버 오류를 빈 결과로 처리</option><option value="M2">M2 · 오류 제목 변경</option><option value="control">정상 코드 · 대조군</option></select></div>
+<div id="lab-local-panel" aria-live="polite" aria-atomic="true" data-panel></div>
+<details><summary>전체 결과 보기 · 같은 결함 5개 중 A 2개, B 4개, C 5개 검출</summary>
+<table><thead><tr><th scope="col">코드에 넣은 결함</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody data-summary></tbody></table>
+<p>C는 이전 실험에서 이미 관찰한 중복 삭제 사례를 사용했습니다. 검출 수는 이 실험에 넣은 다섯 결함을 기준으로 합니다.</p></details>
+<footer>로컬에서 실행한 Python 테스트 묶음 18회의 기록입니다. 코드를 선택하면 해당 실행 결과를 볼 수 있습니다.</footer>
+<script>
+(function(){
+  const root=document.getElementById('search-test-lab');
+  const panel=root.querySelector('[data-panel]');
+  const choice=root.querySelector('select');
+  const measurements={"control":{"error":{"state":"error","heading":"검색을 완료하지 못했어요"},"A":{"input":["paper","pen"],"actual":["paper","pen"],"failures":0,"total":7},"B":{"input":["pen","paper","book"],"actual":["pen","paper","book"],"failures":0,"total":8},"C":{"input":["pen","pen","paper"],"actual":["pen","pen","paper"],"failures":0,"total":9}},"M1":{"error":{"state":"empty","heading":"검색 결과가 없어요"},"A":{"input":["paper","pen"],"actual":["paper","pen"],"failures":2,"total":7},"B":{"input":["pen","paper","book"],"actual":["pen","paper","book"],"failures":2,"total":8},"C":{"input":["pen","pen","paper"],"actual":["pen","pen","paper"],"failures":2,"total":9}},"M2":{"error":{"state":"error","heading":"검색 결과가 없어요"},"A":{"input":["paper","pen"],"actual":["paper","pen"],"failures":1,"total":7},"B":{"input":["pen","paper","book"],"actual":["pen","paper","book"],"failures":1,"total":8},"C":{"input":["pen","pen","paper"],"actual":["pen","pen","paper"],"failures":1,"total":9}},"M3":{"error":{"state":"error","heading":"검색을 완료하지 못했어요"},"A":{"input":["paper","pen"],"actual":["paper","pen"],"failures":0,"total":7},"B":{"input":["pen","paper","book"],"actual":["book","paper","pen"],"failures":1,"total":8},"C":{"input":["pen","pen","paper"],"actual":["paper","pen","pen"],"failures":2,"total":9}},"M4":{"error":{"state":"error","heading":"검색을 완료하지 못했어요"},"A":{"input":["paper","pen"],"actual":["paper","pen"],"failures":0,"total":7},"B":{"input":["pen","paper","book"],"actual":["pen","paper"],"failures":1,"total":8},"C":{"input":["pen","pen","paper"],"actual":["pen","pen"],"failures":2,"total":9}},"M5":{"error":{"state":"error","heading":"검색을 완료하지 못했어요"},"A":{"input":["paper","pen"],"actual":["paper","pen"],"failures":0,"total":7},"B":{"input":["pen","paper","book"],"actual":["pen","paper","book"],"failures":0,"total":8},"C":{"input":["pen","pen","paper"],"actual":["pen","paper"],"failures":1,"total":9}}};
+  const conditions=['A','B','C'];
+  const cases={
+    M1:['오류 상태 분류','서버가 오류를 보냈는데 왜 빈 결과 화면이 뜰까?','세 묶음의 기존 검사에서 상태와 제목이 모두 달라 두 검사가 실패했습니다.'],
+    M2:['오류 제목 변경','상태가 맞아도 화면 제목이 틀리면 잡힐까?','세 묶음 모두 상태 검사를 통과했지만, 화면 제목 검사에서 실패했습니다.'],
+    M3:['재정렬','정렬했는데 왜 A만 통과할까?','A의 두 단어는 이미 알파벳순입니다. B의 추가 입력과 C의 중복 입력은 정렬하면 각각 순서가 달라져 C에서 두 검사가 실패했습니다.'],
+    M4:['세 번째부터 누락','항목을 두 개까지만 표시하면 무엇이 잘릴까?','A에서는 두 항목이 모두 보입니다. B의 추가 입력에서는 book, C의 중복 입력에서는 paper가 잘려 C에서 두 검사가 실패했습니다.'],
+    M5:['중복 삭제','두 번째 pen이 사라진 것을 어떻게 알 수 있을까?','A와 B의 입력에는 중복이 없습니다. C의 추가 입력에서는 pen이 2개에서 1개로 줄고 paper는 그대로 남았습니다. 이 차이로 중복 검사가 실패했습니다.'],
+    control:['정상 코드','정상 코드에서는 두 번째 pen이 보일까?','세 입력 모두 순서와 개수를 유지했습니다. C의 실제 화면 목록에는 pen이 연달아 두 번 나오고, 세 번째에 paper가 나옵니다.']
+  };
+  const cardNames=['A · 기존 테스트','B · 순서 테스트 추가','C · 중복 테스트 추가'];
+  function row(label, items, expected){
+    const tokens=items.map((item,i)=>{
+      const changed=items.length===expected.length && item!==expected[i];
+      return '<span class="lab-token'+(changed?' lab-off':'')+'"><small aria-label="'+(i+1)+'번째">'+(i+1)+'</small>'+item+'</span>';
+    }).join('');
+    return '<div class="lab-row"><span class="lab-label">'+label+'</span><span class="lab-tokens">'+tokens+'</span></div>';
+  }
+  function errorFields(data){
+    function field(label,expected,actual){
+      const value=expected===actual?'<b>'+actual+'</b>':'<em>'+actual+'</em>';
+      return '<div class="lab-field">'+label+' 기대 <b>'+expected+'</b><br>실제 '+value+'</div>';
+    }
+    return field('상태','error',data.state)+field('제목','검색을 완료하지 못했어요',data.heading);
+  }
+  function result(failures,total,clean){
+    const label=failures?'실패 '+failures+'개 · 결함 검출':clean?'모두 통과 · 정상':'모두 통과 · 결함 놓침';
+    return '<span class="lab-result '+(failures?'lab-fail':'lab-pass')+'">'+label+' ('+(total-failures)+'/'+total+' 통과)</span>';
+  }
+  function render(){
+    const key=choice.value, data=measurements[key], [,title,note]=cases[key];
+    const error=key==='M1'||key==='M2';
+    const cards=conditions.map((c,i)=>{
+      const sample=data[c];
+      let body=error?errorFields(data.error):row('입력',sample.input,sample.input)+row('실제',sample.actual,sample.input);
+      if(key==='M5' && c==='C') body+='<div class="lab-field"><em>pen 2개 → 1개</em></div>';
+      return '<div class="lab-panel"><h4>'+cardNames[i]+'</h4>'+body+result(sample.failures,sample.total,key==='control')+'</div>';
+    }).join('');
+    const context=error?'세 묶음 모두 HTTP 500과 빈 목록을 받는 기존 검사를 포함합니다.':'HTTP 200일 때는 입력한 순서와 개수 그대로 화면에 보여야 합니다. 배지는 각 묶음 전체의 결과입니다.';
+    panel.innerHTML='<h3>'+title+'</h3><p class="lab-field">'+context+'</p><div class="lab-grid">'+cards+'</div><p class="lab-note">'+note+'</p>';
+  }
+  root.querySelector('[data-summary]').innerHTML=['M1','M2','M3','M4','M5'].map(key=>
+    '<tr><th scope="row">'+key+' · '+cases[key][0]+'</th>'+conditions.map(c=>'<td>'+(measurements[key][c].failures?'검출':'놓침')+'</td>').join('')+'</tr>'
+  ).join('');
+  choice.addEventListener('change',render);
+  for(const button of root.querySelectorAll('button[data-case]')){
+    button.addEventListener('click',()=>{
+      choice.value=button.dataset.case;
+      render();
+      choice.focus({preventScroll:true});
+      choice.scrollIntoView({block:'start'});
+    });
+  }
+  render();
+})();
+</script>
+</section>
+</body></html>
