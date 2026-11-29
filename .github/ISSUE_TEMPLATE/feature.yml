@@ -1,0 +1,43 @@
+name: Feature plan
+description: Record the team's decision and the behavior a feature must satisfy.
+title: "[Feature] "
+body:
+  - type: input
+    id: owner
+    attributes:
+      label: 기능 담당자
+      description: 구현과 이슈 갱신을 맡을 사람의 GitHub 사용자명을 적어 주세요.
+      placeholder: "@github-user"
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: 사용자 문제와 합의된 동작
+      description: 대화 메모에서 팀이 공유할 수 있는 문제와 확정된 결정을 옮겨 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 인수 조건
+      description: 조건마다 AC 번호와 상황, 기대 결과를 한 줄에 적어 주세요.
+      placeholder: |
+        AC-1 — 검색 API가 200과 빈 배열을 반환하면 빈 상태가 표시된다.
+        AC-2 — 검색 API가 500을 반환하면 오류 상태가 표시된다.
+    validations:
+      required: true
+  - type: textarea
+    id: open_questions
+    attributes:
+      label: 열린 질문과 결정권자
+      description: 미정인 결정마다 결정권자를 적어 주세요. 열린 질문이 없으면 없음으로 표시해 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 확인 방법과 참고 자료
+      description: 테스트, 비교할 시안이나 기존 동작, 리뷰에 필요한 확인 방법을 적어 주세요.
+    validations:
+      required: true
