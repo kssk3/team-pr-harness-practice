@@ -15,5 +15,5 @@ def render_search_response(status: int, items: list[str]) -> str:
     }[state]
     matches = ""
     if state == "results":
-        matches = "<ul>" + "".join(f"<li>{escape(item)}</li>" for item in items) + "</ul>"
+        matches = "<ul>" + "".join(f"<li>{escape(item)}</li>" for item in dict.fromkeys(items)) + "</ul>"
     return f"<main><h1>{heading}</h1>{matches}</main>"
